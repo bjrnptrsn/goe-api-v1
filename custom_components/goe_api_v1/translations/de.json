@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Einen go-eCharger der Hardware V1 oder V2 (Firmware vor 050) über seine Adresse im Netzwerk hinzufügen.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der Wallbox, z. B. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Wallbox antwortet nicht. Adresse prüfen und ob sie im Netzwerk ist.",
+      "not_api_v1": "Das Gerät antwortet, aber nicht als go-eCharger mit HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Diese Wallbox ist bereits eingerichtet. Ihre Adresse wurde aktualisiert.",
+      "unsupported_firmware": "Diese Wallbox hat Firmware {firmware} und gehört damit zur Hardware V3 oder neuer. Dafür eine Integration für die go-e HTTP API v2 verwenden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Abfrageintervall"
+        },
+        "data_description": {
+          "scan_interval": "Sekunden zwischen zwei Statusabfragen an die Wallbox."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Fahrzeug verbunden"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Ladestrom"
+      },
+      "current_limit": {
+        "name": "Maximalstrom"
+      },
+      "min_charging_current": {
+        "name": "Mindeststrom"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Energie gesamt"
+      },
+      "session_energy": {
+        "name": "Energie Ladevorgang"
+      },
+      "car_state": {
+        "name": "Fahrzeugstatus",
+        "state": {
+          "ready": "Bereit, kein Fahrzeug",
+          "charging": "Lädt",
+          "waiting_for_car": "Wartet auf Fahrzeug",
+          "complete": "Laden beendet, Fahrzeug verbunden"
+        }
+      },
+      "error": {
+        "name": "Fehler",
+        "state": {
+          "none": "Kein Fehler",
+          "rccb": "Fehlerstromschutz ausgelöst",
+          "phase": "Phasenfehler",
+          "no_ground": "Keine Erdung",
+          "internal": "Interner Fehler"
+        }
+      },
+      "voltage_phase": {
+        "name": "Spannung {phase}"
+      },
+      "current_phase": {
+        "name": "Strom {phase}"
+      },
+      "power_phase": {
+        "name": "Leistung {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Leistungsfaktor {phase}"
+      },
+      "cable_current": {
+        "name": "Kabelcodierung"
+      },
+      "reboots": {
+        "name": "Neustarts"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Laden erlaubt"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Die Wallbox hat die Einstellung nicht angenommen."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} ist nicht erreichbar",
+      "description": "Home Assistant erreicht die Wallbox unter {host} seit mehr als {minutes} Minuten nicht. Die Entitäten der Wallbox bleiben nicht verfügbar, bis sie wieder antwortet. Prüfen, ob die Wallbox Strom hat und mit dem Netzwerk verbunden ist. Diese Meldung verschwindet von selbst, sobald die Wallbox antwortet."
+    }
+  }
+}

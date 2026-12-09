@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Donanımı V1 veya V2 (050 öncesi bellenim) olan bir go-eCharger'ı ağınızdaki adresiyle ekleyin.",
+        "data": {
+          "host": "Sunucu"
+        },
+        "data_description": {
+          "host": "Şarj cihazının IP adresi veya ana bilgisayar adı, örn. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Şarj cihazı yanıt vermedi. Adresi ve cihazın ağa bağlı olduğunu kontrol edin.",
+      "not_api_v1": "Cihaz yanıt verdi, ancak HTTP API v1'e sahip bir go-eCharger olarak değil."
+    },
+    "abort": {
+      "already_configured": "Bu şarj cihazı zaten kurulu. Adresi güncellendi.",
+      "unsupported_firmware": "Bu şarj cihazı {firmware} bellenimini çalıştırıyor; bu bellenim V3 veya daha yeni donanıma aittir. Bunun yerine go-e HTTP API v2 için bir entegrasyon kullanın."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Güncelleme aralığı"
+        },
+        "data_description": {
+          "scan_interval": "Şarj cihazına yapılan iki durum sorgusu arasındaki saniye."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Araç bağlı"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Şarj akımı"
+      },
+      "current_limit": {
+        "name": "Maksimum akım"
+      },
+      "min_charging_current": {
+        "name": "Minimum akım"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Toplam enerji"
+      },
+      "session_energy": {
+        "name": "Şarj oturumu enerjisi"
+      },
+      "car_state": {
+        "name": "Araç durumu",
+        "state": {
+          "ready": "Hazır, araç yok",
+          "charging": "Şarj ediliyor",
+          "waiting_for_car": "Araç bekleniyor",
+          "complete": "Şarj tamamlandı, araç bağlı"
+        }
+      },
+      "error": {
+        "name": "Hata",
+        "state": {
+          "none": "Hata yok",
+          "rccb": "Kaçak akım rölesi attı",
+          "phase": "Faz hatası",
+          "no_ground": "Topraklama yok",
+          "internal": "Dahili hata"
+        }
+      },
+      "voltage_phase": {
+        "name": "Gerilim {phase}"
+      },
+      "current_phase": {
+        "name": "Akım {phase}"
+      },
+      "power_phase": {
+        "name": "Güç {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Güç faktörü {phase}"
+      },
+      "cable_current": {
+        "name": "Kablo akım kapasitesi"
+      },
+      "reboots": {
+        "name": "Yeniden başlatmalar"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Şarja izin ver"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Şarj cihazı ayarı kabul etmedi."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} cihazına erişilemiyor",
+      "description": "Home Assistant, {host} adresindeki şarj cihazına {minutes} dakikadan uzun süredir ulaşamıyor. Varlıkları, cihaz yeniden yanıt verene kadar kullanılamaz durumda kalır. Şarj cihazının elektriği olduğunu ve ağa bağlı olduğunu kontrol edin. Bu mesaj, şarj cihazı yanıt verir vermez kendiliğinden kaybolur."
+    }
+  }
+}

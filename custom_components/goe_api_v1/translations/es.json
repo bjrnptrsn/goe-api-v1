@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Añade un go-eCharger de hardware V1 o V2 (firmware anterior a 050) mediante su dirección en tu red.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Dirección IP o nombre de host del cargador, p. ej. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "El cargador no respondió. Comprueba la dirección y que esté conectado a la red.",
+      "not_api_v1": "El dispositivo respondió, pero no como un go-eCharger con HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Este cargador ya está configurado. Su dirección se ha actualizado.",
+      "unsupported_firmware": "Este cargador usa el firmware {firmware}, que corresponde al hardware V3 o posterior. Usa en su lugar una integración para la HTTP API v2 de go-e."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Intervalo de actualización"
+        },
+        "data_description": {
+          "scan_interval": "Segundos entre dos consultas de estado al cargador."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Vehículo conectado"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Corriente de carga"
+      },
+      "current_limit": {
+        "name": "Corriente máxima"
+      },
+      "min_charging_current": {
+        "name": "Corriente mínima"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Energía total"
+      },
+      "session_energy": {
+        "name": "Energía de la sesión"
+      },
+      "car_state": {
+        "name": "Estado del vehículo",
+        "state": {
+          "ready": "Listo, sin vehículo",
+          "charging": "Cargando",
+          "waiting_for_car": "Esperando al vehículo",
+          "complete": "Carga completada, vehículo conectado"
+        }
+      },
+      "error": {
+        "name": "Error",
+        "state": {
+          "none": "Sin errores",
+          "rccb": "Diferencial disparado",
+          "phase": "Error de fase",
+          "no_ground": "Sin toma de tierra",
+          "internal": "Error interno"
+        }
+      },
+      "voltage_phase": {
+        "name": "Tensión {phase}"
+      },
+      "current_phase": {
+        "name": "Corriente {phase}"
+      },
+      "power_phase": {
+        "name": "Potencia {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Factor de potencia {phase}"
+      },
+      "cable_current": {
+        "name": "Corriente nominal del cable"
+      },
+      "reboots": {
+        "name": "Reinicios"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Permitir carga"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "El cargador no aceptó el ajuste."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} no está accesible",
+      "description": "Home Assistant no ha podido contactar con el cargador en {host} desde hace más de {minutes} minutos. Sus entidades no estarán disponibles hasta que vuelva a responder. Comprueba que el cargador tenga alimentación y esté conectado a la red. Este mensaje desaparece por sí solo en cuanto el cargador responda."
+    }
+  }
+}

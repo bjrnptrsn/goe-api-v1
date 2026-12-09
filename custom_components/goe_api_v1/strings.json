@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Add a go-eCharger of hardware V1 or V2 (firmware before 050) by its address on your network.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or host name of the charger, e.g. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The charger did not answer. Check the address and that it is on the network.",
+      "not_api_v1": "The device answered, but not as a go-eCharger with HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "This charger is already set up. Its address has been updated.",
+      "unsupported_firmware": "This charger runs firmware {firmware}, which belongs to hardware V3 or newer. Use an integration for the go-e HTTP API v2 instead."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between two status requests to the charger."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Car connected"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Charging current"
+      },
+      "current_limit": {
+        "name": "Maximum current"
+      },
+      "min_charging_current": {
+        "name": "Minimum current"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Total energy"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "car_state": {
+        "name": "Car state",
+        "state": {
+          "ready": "Ready, no car",
+          "charging": "Charging",
+          "waiting_for_car": "Waiting for car",
+          "complete": "Charging complete, car connected"
+        }
+      },
+      "error": {
+        "name": "Error",
+        "state": {
+          "none": "No error",
+          "rccb": "Residual current device tripped",
+          "phase": "Phase error",
+          "no_ground": "No ground",
+          "internal": "Internal error"
+        }
+      },
+      "voltage_phase": {
+        "name": "Voltage {phase}"
+      },
+      "current_phase": {
+        "name": "Current {phase}"
+      },
+      "power_phase": {
+        "name": "Power {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Power factor {phase}"
+      },
+      "cable_current": {
+        "name": "Cable current rating"
+      },
+      "reboots": {
+        "name": "Reboots"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Allow charging"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "The charger did not accept the setting."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} is not reachable",
+      "description": "Home Assistant has not reached the charger at {host} for more than {minutes} minutes. Its entities stay unavailable until it answers again. Check that the charger has power and is connected to the network. This message disappears by itself as soon as the charger answers."
+    }
+  }
+}

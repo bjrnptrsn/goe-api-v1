@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Aggiungi un go-eCharger con hardware V1 o V2 (firmware precedente a 050) tramite il suo indirizzo nella tua rete.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Indirizzo IP o nome host della wallbox, ad es. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "La wallbox non ha risposto. Controlla l'indirizzo e che sia collegata alla rete.",
+      "not_api_v1": "Il dispositivo ha risposto, ma non come go-eCharger con HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Questa wallbox è già configurata. Il suo indirizzo è stato aggiornato.",
+      "unsupported_firmware": "Questa wallbox usa il firmware {firmware}, che appartiene all'hardware V3 o successivo. Usa invece un'integrazione per la HTTP API v2 di go-e."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Intervallo di aggiornamento"
+        },
+        "data_description": {
+          "scan_interval": "Secondi tra due richieste di stato alla wallbox."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Veicolo collegato"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Corrente di ricarica"
+      },
+      "current_limit": {
+        "name": "Corrente massima"
+      },
+      "min_charging_current": {
+        "name": "Corrente minima"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Energia totale"
+      },
+      "session_energy": {
+        "name": "Energia della sessione"
+      },
+      "car_state": {
+        "name": "Stato del veicolo",
+        "state": {
+          "ready": "Pronta, nessun veicolo",
+          "charging": "In ricarica",
+          "waiting_for_car": "In attesa del veicolo",
+          "complete": "Ricarica completata, veicolo collegato"
+        }
+      },
+      "error": {
+        "name": "Errore",
+        "state": {
+          "none": "Nessun errore",
+          "rccb": "Interruttore differenziale scattato",
+          "phase": "Errore di fase",
+          "no_ground": "Messa a terra assente",
+          "internal": "Errore interno"
+        }
+      },
+      "voltage_phase": {
+        "name": "Tensione {phase}"
+      },
+      "current_phase": {
+        "name": "Corrente {phase}"
+      },
+      "power_phase": {
+        "name": "Potenza {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Fattore di potenza {phase}"
+      },
+      "cable_current": {
+        "name": "Portata del cavo"
+      },
+      "reboots": {
+        "name": "Riavvii"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Consenti ricarica"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "La wallbox non ha accettato l'impostazione."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} non è raggiungibile",
+      "description": "Home Assistant non raggiunge la wallbox all'indirizzo {host} da più di {minutes} minuti. Le sue entità restano non disponibili finché non risponde di nuovo. Controlla che la wallbox sia alimentata e collegata alla rete. Questo messaggio scompare da solo non appena la wallbox risponde."
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Dodaj go-eCharger ze sprzętem V1 lub V2 (oprogramowanie sprzed 050) na podstawie jego adresu w sieci.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Adres IP lub nazwa hosta ładowarki, np. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ładowarka nie odpowiedziała. Sprawdź adres i czy jest podłączona do sieci.",
+      "not_api_v1": "Urządzenie odpowiedziało, ale nie jako go-eCharger z HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Ta ładowarka jest już skonfigurowana. Jej adres został zaktualizowany.",
+      "unsupported_firmware": "Ta ładowarka ma oprogramowanie {firmware}, które należy do sprzętu V3 lub nowszego. Zamiast tego użyj integracji dla go-e HTTP API v2."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Interwał aktualizacji"
+        },
+        "data_description": {
+          "scan_interval": "Liczba sekund między dwoma zapytaniami o stan ładowarki."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Pojazd podłączony"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Prąd ładowania"
+      },
+      "current_limit": {
+        "name": "Prąd maksymalny"
+      },
+      "min_charging_current": {
+        "name": "Prąd minimalny"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Energia całkowita"
+      },
+      "session_energy": {
+        "name": "Energia sesji ładowania"
+      },
+      "car_state": {
+        "name": "Stan pojazdu",
+        "state": {
+          "ready": "Gotowa, brak pojazdu",
+          "charging": "Ładowanie",
+          "waiting_for_car": "Oczekiwanie na pojazd",
+          "complete": "Ładowanie zakończone, pojazd podłączony"
+        }
+      },
+      "error": {
+        "name": "Błąd",
+        "state": {
+          "none": "Brak błędu",
+          "rccb": "Zadziałał wyłącznik różnicowoprądowy",
+          "phase": "Błąd fazy",
+          "no_ground": "Brak uziemienia",
+          "internal": "Błąd wewnętrzny"
+        }
+      },
+      "voltage_phase": {
+        "name": "Napięcie {phase}"
+      },
+      "current_phase": {
+        "name": "Prąd {phase}"
+      },
+      "power_phase": {
+        "name": "Moc {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Współczynnik mocy {phase}"
+      },
+      "cable_current": {
+        "name": "Obciążalność kabla"
+      },
+      "reboots": {
+        "name": "Ponowne uruchomienia"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Zezwól na ładowanie"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Ładowarka nie przyjęła ustawienia."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "Urządzenie {name} jest nieosiągalne",
+      "description": "Home Assistant nie może połączyć się z ładowarką pod adresem {host} od ponad {minutes} minut. Jej encje pozostają niedostępne, dopóki ponownie nie odpowie. Sprawdź, czy ładowarka ma zasilanie i jest podłączona do sieci. Ten komunikat zniknie sam, gdy tylko ładowarka odpowie."
+    }
+  }
+}

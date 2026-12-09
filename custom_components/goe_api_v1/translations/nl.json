@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Voeg een go-eCharger met hardware V1 of V2 (firmware vóór 050) toe via zijn adres in je netwerk.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de laadpaal, bijv. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De laadpaal reageerde niet. Controleer het adres en of de laadpaal met het netwerk verbonden is.",
+      "not_api_v1": "Het apparaat reageerde, maar niet als go-eCharger met HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Deze laadpaal is al ingesteld. Het adres is bijgewerkt.",
+      "unsupported_firmware": "Deze laadpaal draait firmware {firmware}, die hoort bij hardware V3 of nieuwer. Gebruik in plaats daarvan een integratie voor de go-e HTTP API v2."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Update-interval"
+        },
+        "data_description": {
+          "scan_interval": "Seconden tussen twee statusverzoeken aan de laadpaal."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Auto aangesloten"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Laadstroom"
+      },
+      "current_limit": {
+        "name": "Maximale stroom"
+      },
+      "min_charging_current": {
+        "name": "Minimale stroom"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Totale energie"
+      },
+      "session_energy": {
+        "name": "Energie van de laadsessie"
+      },
+      "car_state": {
+        "name": "Autostatus",
+        "state": {
+          "ready": "Gereed, geen auto",
+          "charging": "Laden",
+          "waiting_for_car": "Wacht op auto",
+          "complete": "Laden voltooid, auto aangesloten"
+        }
+      },
+      "error": {
+        "name": "Fout",
+        "state": {
+          "none": "Geen fout",
+          "rccb": "Aardlekschakelaar aangesproken",
+          "phase": "Fasefout",
+          "no_ground": "Geen aarding",
+          "internal": "Interne fout"
+        }
+      },
+      "voltage_phase": {
+        "name": "Spanning {phase}"
+      },
+      "current_phase": {
+        "name": "Stroom {phase}"
+      },
+      "power_phase": {
+        "name": "Vermogen {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Arbeidsfactor {phase}"
+      },
+      "cable_current": {
+        "name": "Stroomcapaciteit kabel"
+      },
+      "reboots": {
+        "name": "Herstarts"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Laden toestaan"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "De laadpaal heeft de instelling niet geaccepteerd."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} is niet bereikbaar",
+      "description": "Home Assistant bereikt de laadpaal op {host} al meer dan {minutes} minuten niet. De entiteiten blijven niet beschikbaar totdat de laadpaal weer reageert. Controleer of de laadpaal stroom heeft en met het netwerk verbonden is. Deze melding verdwijnt vanzelf zodra de laadpaal reageert."
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Lisää go-eCharger, jonka laitteisto on V1 tai V2 (laiteohjelmisto ennen versiota 050), sen verkko-osoitteen avulla.",
+        "data": {
+          "host": "Palvelin"
+        },
+        "data_description": {
+          "host": "Latausaseman IP-osoite tai isäntänimi, esim. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Latausasema ei vastannut. Tarkista osoite ja että asema on verkossa.",
+      "not_api_v1": "Laite vastasi, mutta ei go-eChargerina, jossa on HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Tämä latausasema on jo määritetty. Sen osoite on päivitetty.",
+      "unsupported_firmware": "Tämän latausaseman laiteohjelmisto on {firmware}, joka kuuluu laitteistoon V3 tai uudempaan. Käytä sen sijaan go-e HTTP API v2:n integraatiota."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Päivitysväli"
+        },
+        "data_description": {
+          "scan_interval": "Sekunteja kahden latausasemalle lähetettävän tilakyselyn välillä."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Auto kytketty"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Latausvirta"
+      },
+      "current_limit": {
+        "name": "Enimmäisvirta"
+      },
+      "min_charging_current": {
+        "name": "Vähimmäisvirta"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Kokonaisenergia"
+      },
+      "session_energy": {
+        "name": "Latauskerran energia"
+      },
+      "car_state": {
+        "name": "Auton tila",
+        "state": {
+          "ready": "Valmis, ei autoa",
+          "charging": "Lataa",
+          "waiting_for_car": "Odottaa autoa",
+          "complete": "Lataus valmis, auto kytketty"
+        }
+      },
+      "error": {
+        "name": "Virhe",
+        "state": {
+          "none": "Ei virhettä",
+          "rccb": "Vikavirtasuoja lauennut",
+          "phase": "Vaihevirhe",
+          "no_ground": "Ei maadoitusta",
+          "internal": "Sisäinen virhe"
+        }
+      },
+      "voltage_phase": {
+        "name": "Jännite {phase}"
+      },
+      "current_phase": {
+        "name": "Virta {phase}"
+      },
+      "power_phase": {
+        "name": "Teho {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Tehokerroin {phase}"
+      },
+      "cable_current": {
+        "name": "Kaapelin nimellisvirta"
+      },
+      "reboots": {
+        "name": "Uudelleenkäynnistykset"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Salli lataus"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Latausasema ei hyväksynyt asetusta."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} ei ole tavoitettavissa",
+      "description": "Home Assistant ei ole tavoittanut latausasemaa osoitteessa {host} yli {minutes} minuuttiin. Sen entiteetit eivät ole käytettävissä, kunnes se vastaa taas. Tarkista, että latausasema saa virtaa ja on yhteydessä verkkoon. Tämä ilmoitus katoaa itsestään heti, kun latausasema vastaa."
+    }
+  }
+}

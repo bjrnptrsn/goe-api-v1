@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Lägg till en go-eCharger med hårdvara V1 eller V2 (firmware före 050) via dess adress i ditt nätverk.",
+        "data": {
+          "host": "Värd"
+        },
+        "data_description": {
+          "host": "IP-adress eller värdnamn för laddboxen, t.ex. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Laddboxen svarade inte. Kontrollera adressen och att den är ansluten till nätverket.",
+      "not_api_v1": "Enheten svarade, men inte som en go-eCharger med HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Den här laddboxen är redan konfigurerad. Dess adress har uppdaterats.",
+      "unsupported_firmware": "Den här laddboxen kör firmware {firmware}, som hör till hårdvara V3 eller nyare. Använd i stället en integration för go-e HTTP API v2."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Uppdateringsintervall"
+        },
+        "data_description": {
+          "scan_interval": "Sekunder mellan två statusförfrågningar till laddboxen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Bil ansluten"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Laddström"
+      },
+      "current_limit": {
+        "name": "Maximal ström"
+      },
+      "min_charging_current": {
+        "name": "Minimal ström"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Total energi"
+      },
+      "session_energy": {
+        "name": "Laddsessionens energi"
+      },
+      "car_state": {
+        "name": "Bilstatus",
+        "state": {
+          "ready": "Redo, ingen bil",
+          "charging": "Laddar",
+          "waiting_for_car": "Väntar på bil",
+          "complete": "Laddning klar, bil ansluten"
+        }
+      },
+      "error": {
+        "name": "Fel",
+        "state": {
+          "none": "Inget fel",
+          "rccb": "Jordfelsbrytare utlöst",
+          "phase": "Fasfel",
+          "no_ground": "Ingen jordning",
+          "internal": "Internt fel"
+        }
+      },
+      "voltage_phase": {
+        "name": "Spänning {phase}"
+      },
+      "current_phase": {
+        "name": "Ström {phase}"
+      },
+      "power_phase": {
+        "name": "Effekt {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Effektfaktor {phase}"
+      },
+      "cable_current": {
+        "name": "Kabelns strömkapacitet"
+      },
+      "reboots": {
+        "name": "Omstarter"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Tillåt laddning"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Laddboxen accepterade inte inställningen."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} kan inte nås",
+      "description": "Home Assistant har inte nått laddboxen på {host} på mer än {minutes} minuter. Dess entiteter förblir otillgängliga tills den svarar igen. Kontrollera att laddboxen har ström och är ansluten till nätverket. Det här meddelandet försvinner av sig självt så snart laddboxen svarar."
+    }
+  }
+}

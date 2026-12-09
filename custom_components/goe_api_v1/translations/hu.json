@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "go-eCharger hozzáadása V1 vagy V2 hardverrel (050 előtti firmware) a hálózati címe alapján.",
+        "data": {
+          "host": "Hoszt"
+        },
+        "data_description": {
+          "host": "A töltő IP-címe vagy hosztneve, pl. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A töltő nem válaszolt. Ellenőrizd a címet, és hogy a töltő csatlakozik-e a hálózathoz.",
+      "not_api_v1": "Az eszköz válaszolt, de nem HTTP API v1-gyel rendelkező go-eChargerként."
+    },
+    "abort": {
+      "already_configured": "Ez a töltő már be van állítva. A címe frissült.",
+      "unsupported_firmware": "Ezen a töltőn {firmware} firmware fut, amely V3 vagy újabb hardverhez tartozik. Használj helyette egy go-e HTTP API v2-höz készült integrációt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Frissítési időköz"
+        },
+        "data_description": {
+          "scan_interval": "Két, a töltőnek küldött állapotlekérdezés között eltelt másodpercek."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Autó csatlakoztatva"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Töltőáram"
+      },
+      "current_limit": {
+        "name": "Maximális áram"
+      },
+      "min_charging_current": {
+        "name": "Minimális áram"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Összes energia"
+      },
+      "session_energy": {
+        "name": "Töltési munkamenet energiája"
+      },
+      "car_state": {
+        "name": "Autó állapota",
+        "state": {
+          "ready": "Kész, nincs autó",
+          "charging": "Töltés",
+          "waiting_for_car": "Autóra vár",
+          "complete": "Töltés befejezve, autó csatlakoztatva"
+        }
+      },
+      "error": {
+        "name": "Hiba",
+        "state": {
+          "none": "Nincs hiba",
+          "rccb": "Áramvédő kapcsoló leoldott",
+          "phase": "Fázishiba",
+          "no_ground": "Nincs földelés",
+          "internal": "Belső hiba"
+        }
+      },
+      "voltage_phase": {
+        "name": "Feszültség {phase}"
+      },
+      "current_phase": {
+        "name": "Áram {phase}"
+      },
+      "power_phase": {
+        "name": "Teljesítmény {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Teljesítménytényező {phase}"
+      },
+      "cable_current": {
+        "name": "Kábel áramterhelhetősége"
+      },
+      "reboots": {
+        "name": "Újraindítások"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Töltés engedélyezése"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "A töltő nem fogadta el a beállítást."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} nem érhető el",
+      "description": "A Home Assistant több mint {minutes} perce nem éri el a töltőt a(z) {host} címen. Az entitásai elérhetetlenek maradnak, amíg újra nem válaszol. Ellenőrizd, hogy a töltő kap-e áramot, és csatlakozik-e a hálózathoz. Ez az üzenet magától eltűnik, amint a töltő válaszol."
+    }
+  }
+}

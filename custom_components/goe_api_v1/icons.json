@@ -1,0 +1,43 @@
+{
+  "entity": {
+    "number": {
+      "current_limit": {
+        "default": "mdi:speedometer"
+      },
+      "min_charging_current": {
+        "default": "mdi:speedometer-slow"
+      }
+    },
+    "sensor": {
+      "car_state": {
+        "default": "mdi:car-electric",
+        "state": {
+          "ready": "mdi:ev-station",
+          "charging": "mdi:battery-charging",
+          "waiting_for_car": "mdi:car-clock",
+          "complete": "mdi:battery-check"
+        }
+      },
+      "error": {
+        "default": "mdi:alert-circle",
+        "state": {
+          "none": "mdi:check-circle"
+        }
+      },
+      "cable_current": {
+        "default": "mdi:ev-plug-type2"
+      },
+      "reboots": {
+        "default": "mdi:restart"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "default": "mdi:cancel",
+        "state": {
+          "on": "mdi:ev-station"
+        }
+      }
+    }
+  }
+}

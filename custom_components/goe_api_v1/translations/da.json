@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Tilføj en go-eCharger med hardware V1 eller V2 (firmware før 050) via dens adresse på dit netværk.",
+        "data": {
+          "host": "Vært"
+        },
+        "data_description": {
+          "host": "IP-adresse eller værtsnavn for ladestanderen, f.eks. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ladestanderen svarede ikke. Kontrollér adressen, og at den er på netværket.",
+      "not_api_v1": "Enheden svarede, men ikke som en go-eCharger med HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Denne ladestander er allerede sat op. Dens adresse er blevet opdateret.",
+      "unsupported_firmware": "Denne ladestander kører firmware {firmware}, som hører til hardware V3 eller nyere. Brug i stedet en integration til go-e HTTP API v2."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Opdateringsinterval"
+        },
+        "data_description": {
+          "scan_interval": "Sekunder mellem to statusforespørgsler til ladestanderen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Bil tilsluttet"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Ladestrøm"
+      },
+      "current_limit": {
+        "name": "Maksimal strøm"
+      },
+      "min_charging_current": {
+        "name": "Minimal strøm"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Samlet energi"
+      },
+      "session_energy": {
+        "name": "Opladningssessionens energi"
+      },
+      "car_state": {
+        "name": "Bilstatus",
+        "state": {
+          "ready": "Klar, ingen bil",
+          "charging": "Oplader",
+          "waiting_for_car": "Venter på bil",
+          "complete": "Opladning afsluttet, bil tilsluttet"
+        }
+      },
+      "error": {
+        "name": "Fejl",
+        "state": {
+          "none": "Ingen fejl",
+          "rccb": "Fejlstrømsafbryder udløst",
+          "phase": "Fasefejl",
+          "no_ground": "Ingen jordforbindelse",
+          "internal": "Intern fejl"
+        }
+      },
+      "voltage_phase": {
+        "name": "Spænding {phase}"
+      },
+      "current_phase": {
+        "name": "Strøm {phase}"
+      },
+      "power_phase": {
+        "name": "Effekt {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Effektfaktor {phase}"
+      },
+      "cable_current": {
+        "name": "Kablets strømkapacitet"
+      },
+      "reboots": {
+        "name": "Genstarter"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Tillad opladning"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Ladestanderen accepterede ikke indstillingen."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} kan ikke nås",
+      "description": "Home Assistant har ikke kunnet nå ladestanderen på {host} i mere end {minutes} minutter. Dens entiteter forbliver utilgængelige, indtil den svarer igen. Kontrollér, at ladestanderen har strøm og er forbundet til netværket. Denne meddelelse forsvinder af sig selv, så snart ladestanderen svarer."
+    }
+  }
+}

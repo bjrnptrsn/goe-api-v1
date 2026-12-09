@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Ajouter un go-eCharger de matériel V1 ou V2 (firmware antérieur à 050) par son adresse sur votre réseau.",
+        "data": {
+          "host": "Hôte"
+        },
+        "data_description": {
+          "host": "Adresse IP ou nom d'hôte de la borne, p. ex. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "La borne n'a pas répondu. Vérifiez l'adresse et qu'elle est bien connectée au réseau.",
+      "not_api_v1": "L'appareil a répondu, mais pas en tant que go-eCharger avec l'API HTTP v1."
+    },
+    "abort": {
+      "already_configured": "Cette borne est déjà configurée. Son adresse a été mise à jour.",
+      "unsupported_firmware": "Cette borne utilise le firmware {firmware}, qui correspond au matériel V3 ou plus récent. Utilisez plutôt une intégration pour l'API HTTP v2 de go-e."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Intervalle de mise à jour"
+        },
+        "data_description": {
+          "scan_interval": "Secondes entre deux requêtes d'état à la borne."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Véhicule branché"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Courant de charge"
+      },
+      "current_limit": {
+        "name": "Courant maximal"
+      },
+      "min_charging_current": {
+        "name": "Courant minimal"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Énergie totale"
+      },
+      "session_energy": {
+        "name": "Énergie de la session"
+      },
+      "car_state": {
+        "name": "État du véhicule",
+        "state": {
+          "ready": "Prête, aucun véhicule",
+          "charging": "En charge",
+          "waiting_for_car": "En attente du véhicule",
+          "complete": "Charge terminée, véhicule branché"
+        }
+      },
+      "error": {
+        "name": "Erreur",
+        "state": {
+          "none": "Aucune erreur",
+          "rccb": "Disjoncteur différentiel déclenché",
+          "phase": "Erreur de phase",
+          "no_ground": "Pas de terre",
+          "internal": "Erreur interne"
+        }
+      },
+      "voltage_phase": {
+        "name": "Tension {phase}"
+      },
+      "current_phase": {
+        "name": "Courant {phase}"
+      },
+      "power_phase": {
+        "name": "Puissance {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Facteur de puissance {phase}"
+      },
+      "cable_current": {
+        "name": "Intensité nominale du câble"
+      },
+      "reboots": {
+        "name": "Redémarrages"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Autoriser la charge"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "La borne n'a pas accepté le réglage."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} n'est pas joignable",
+      "description": "Home Assistant n'a pas pu joindre la borne à l'adresse {host} depuis plus de {minutes} minutes. Ses entités restent indisponibles jusqu'à ce qu'elle réponde à nouveau. Vérifiez que la borne est alimentée et connectée au réseau. Ce message disparaît de lui-même dès que la borne répond."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "domain": "goe_api_v1",
+  "name": "go-eCharger (API v1)",
+  "categories": ["energy.ev_charging"],
+  "codeowners": ["@bjrnptrsn"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "dependencies": [],
+  "documentation": "https://github.com/bjrnptrsn/goe-api-v1",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/bjrnptrsn/goe-api-v1/issues",
+  "quality_scale": "internal",
+  "requirements": [],
+  "version": "0.1.0"
+}

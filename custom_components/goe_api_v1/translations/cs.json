@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "go-eCharger (API v1)",
+        "description": "Přidejte go-eCharger s hardwarem V1 nebo V2 (firmware starší než 050) pomocí jeho adresy ve vaší síti.",
+        "data": {
+          "host": "Hostitel"
+        },
+        "data_description": {
+          "host": "IP adresa nebo název hostitele nabíječky, např. 192.168.1.50."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nabíječka neodpověděla. Zkontrolujte adresu a zda je připojena k síti.",
+      "not_api_v1": "Zařízení odpovědělo, ale ne jako go-eCharger s HTTP API v1."
+    },
+    "abort": {
+      "already_configured": "Tato nabíječka je již nastavena. Její adresa byla aktualizována.",
+      "unsupported_firmware": "Tato nabíječka používá firmware {firmware}, který patří k hardwaru V3 nebo novějšímu. Použijte místo toho integraci pro go-e HTTP API v2."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "go-eCharger (API v1)",
+        "data": {
+          "scan_interval": "Interval aktualizace"
+        },
+        "data_description": {
+          "scan_interval": "Počet sekund mezi dvěma dotazy na stav nabíječky."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Vozidlo připojeno"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Nabíjecí proud"
+      },
+      "current_limit": {
+        "name": "Maximální proud"
+      },
+      "min_charging_current": {
+        "name": "Minimální proud"
+      }
+    },
+    "sensor": {
+      "energy_total": {
+        "name": "Celková energie"
+      },
+      "session_energy": {
+        "name": "Energie nabíjecí relace"
+      },
+      "car_state": {
+        "name": "Stav vozidla",
+        "state": {
+          "ready": "Připraveno, bez vozidla",
+          "charging": "Nabíjí se",
+          "waiting_for_car": "Čeká na vozidlo",
+          "complete": "Nabíjení dokončeno, vozidlo připojeno"
+        }
+      },
+      "error": {
+        "name": "Chyba",
+        "state": {
+          "none": "Žádná chyba",
+          "rccb": "Vybavil proudový chránič",
+          "phase": "Chyba fáze",
+          "no_ground": "Chybí uzemnění",
+          "internal": "Interní chyba"
+        }
+      },
+      "voltage_phase": {
+        "name": "Napětí {phase}"
+      },
+      "current_phase": {
+        "name": "Proud {phase}"
+      },
+      "power_phase": {
+        "name": "Výkon {phase}"
+      },
+      "power_factor_phase": {
+        "name": "Účiník {phase}"
+      },
+      "cable_current": {
+        "name": "Proudová zatížitelnost kabelu"
+      },
+      "reboots": {
+        "name": "Restarty"
+      }
+    },
+    "switch": {
+      "allow_charging": {
+        "name": "Povolit nabíjení"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Nabíječka nastavení nepřijala."
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "Zařízení {name} není dostupné",
+      "description": "Home Assistant se nemůže spojit s nabíječkou na adrese {host} déle než {minutes} minut. Její entity zůstanou nedostupné, dokud znovu neodpoví. Zkontrolujte, zda má nabíječka napájení a je připojena k síti. Tato zpráva sama zmizí, jakmile nabíječka odpoví."
+    }
+  }
+}
